@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+*.log
+npm-debug.log*
+
+# 运行时用户数据与密钥，禁止提交
+balance-key.bin
+balance-link.json
+state.json
+usage-snapshot.json
+tasks.json
+cookies
+cookies.txt
+
+# 形象包体积较大（约 107MB 动画资源），不纳入本仓库
+形象包/
