@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+    <title>鲸鱼正太 · 余额与今日用量</title>
+    <style>
+      body { margin: 0; font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: #f4f1ea; color: #243026; }
+      main { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+      h1 { margin: 0; font-size: 20px; }
+      h2 { margin: 0 0 6px; font-size: 15px; }
+      p, li { margin: 0; line-height: 1.5; font-size: 13px; }
+      section { background: white; border-radius: 10px; padding: 12px 14px; }
+      label { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+      input { font: inherit; padding: 6px 8px; border: 1px solid #d5d0c6; border-radius: 6px; width: 100%; }
+      .row { display: flex; gap: 8px; }
+      button { font: inherit; border: 0; border-radius: 8px; padding: 8px 12px; background: #2f6f4e; color: white; cursor: pointer; }
+      button.secondary { background: #e4e0d6; color: #243026; }
+      .muted { color: #5c665e; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>余额与今日用量</h1>
+      <p class="muted">鲸鱼正太是独立桌面程序。断开连接不会停掉宠物。这里不会发起对话，也不会消耗 token。</p>
+      <section>
+        <h2>连接</h2>
+        <label><input id="enabled" type="checkbox" /> 读取 DeepSeek API 账户余额</label>
+        <p class="muted">密钥只保存在本机加密存储里，只发给 https://api.deepseek.com/user/balance。不读取 ~/.dsh，也不读取已有的密钥文件。勾选会记住上次的选择。保存或刷新都不会删除密钥；只有「断开」会删除。</p>
+        <input id="key" type="password" autocomplete="off" placeholder="API Key，留空表示沿用已保存的密钥" />
+        <div class="row">
+          <button id="save" type="button">保存并刷新</button>
+          <button id="refresh" class="secondary" type="button">立即刷新</button>
+          <button id="disconnect" class="secondary" type="button">断开</button>
+        </div>
+        <p id="message"></p>
+      </section>
+      <section>
+        <h2>供应商账户余额</h2>
+        <p id="balance">尚未读取。</p>
+      </section>
+      <section>
+        <h2>开放平台登录</h2>
+        <p class="muted">用量只走 platform.deepseek.com 的登录会话。不会把 API Key 发给平台用量接口，也不会保存密码。会话过期后点「登录开放平台」重新登录。</p>
+        <p id="platform-message">尚未登录开放平台。未登录时不显示用量。</p>
+        <div class="row">
+          <button id="platform-login" type="button">登录开放平台</button>
+          <button id="platform-query" class="secondary" type="button">查询用量</button>
+          <button id="platform-logout" class="secondary" type="button">退出平台登录</button>
+        </div>
+      </section>
+      <section>
+        <h2>今日用量 · Asia/Shanghai</h2>
+        <p id="today"></p>
+      </section>
+    </main>
+    <script src="./stats.js"></script>
+  </body>
+</html>

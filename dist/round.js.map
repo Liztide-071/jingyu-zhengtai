@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../src/renderer/round.ts"],
+  "sourcesContent": ["const api = (window as unknown as { bluefin: { roundConfirm(): void; roundCancel(): void } }).bluefin;\ndocument.querySelector(\"#ok\")?.addEventListener(\"click\", () => api.roundConfirm());\ndocument.querySelector(\"#close\")?.addEventListener(\"click\", () => api.roundCancel());\n"],
+  "mappings": ";;;AAAA,MAAM,MAAO,OAAiF;AAC9F,WAAS,cAAc,KAAK,GAAG,iBAAiB,SAAS,MAAM,IAAI,aAAa,CAAC;AACjF,WAAS,cAAc,QAAQ,GAAG,iBAAiB,SAAS,MAAM,IAAI,YAAY,CAAC;",
+  "names": []
+}
